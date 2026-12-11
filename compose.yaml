@@ -1,0 +1,20 @@
+name: coworking
+
+services:
+  app:
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:${APP_PORT:-8081}:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://host.docker.internal:${DB_PORT:-5432}/coworking
+      SPRING_DATASOURCE_USERNAME: "${SPRING_DATASOURCE_USERNAME:-postgres}"
+      SPRING_DATASOURCE_PASSWORD: "${SPRING_DATASOURCE_PASSWORD:-1111}"
+      COWORKING_DEMO: "${COWORKING_DEMO:-false}"
+      COWORKING_ADMIN_PASSWORD: "${COWORKING_ADMIN_PASSWORD:-}"
+      JWT_SECRET: "${JWT_SECRET:-}"
+    volumes:
+      - app_logs:/app/logs
+
+volumes:
+  app_logs:

@@ -1,0 +1,11 @@
+databaseChangeLog:
+  # Миграции предметной области применяются в test_schema.
+  # Перенос старых рабочих таблиц в public выполняется только основным приложением.
+  - include:
+      file: db/changelog/001-schema.sql
+  - include:
+      file: db/changelog/002-catalog.sql
+  - include:
+      file: db/changelog/004-notifications.sql
+  - include:
+      file: db/changelog/005-two-desks-monitor.sql

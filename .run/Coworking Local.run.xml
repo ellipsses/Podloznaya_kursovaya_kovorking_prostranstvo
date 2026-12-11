@@ -1,0 +1,14 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Coworking Local" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.example.coworking.CoworkingApplication" />
+    <module name="coworking" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <envs>
+      <env name="COWORKING_DEMO" value="true" />
+      <env name="SERVER_ADDRESS" value="127.0.0.1" />
+    </envs>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

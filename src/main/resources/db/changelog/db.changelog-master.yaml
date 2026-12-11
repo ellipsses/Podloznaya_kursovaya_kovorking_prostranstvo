@@ -1,0 +1,17 @@
+databaseChangeLog:
+  # Миграция 000 сохранена в исходниках как история предыдущей версии.
+  - include:
+      file: 001-schema.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 002-catalog.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 003-use-public-schema.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 004-notifications.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 005-two-desks-monitor.sql
+      relativeToChangelogFile: true

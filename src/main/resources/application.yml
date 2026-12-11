@@ -1,0 +1,43 @@
+server:
+  port: 8081
+
+spring:
+  main:
+    allow-circular-references: true
+  application:
+    name: coworking
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    liquibase-schema: public
+  jpa:
+    hibernate.ddl-auto: validate
+    open-in-view: false
+  datasource:
+    url: jdbc:postgresql://localhost:5432/coworking
+    username: postgres
+    password: 1111
+    hikari:
+      schema: public
+      connection-timeout: 10000
+
+coworking:
+  zone: Europe/Moscow
+  demo: false
+  jwt-secret: ${JWT_SECRET:}
+
+springdoc:
+  paths-to-match: /api/v1/**
+  swagger-ui:
+    disable-swagger-default-url: true
+
+logging:
+  level:
+    root: INFO
+    com.example.coworking: INFO
+  file:
+    name: logs/coworking.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 7
+      total-size-cap: 100MB
